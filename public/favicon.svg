@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dar Zitoun">
+  <rect width="64" height="64" rx="14" fill="#3e5638" />
+  <path d="M32 15c9 0 16 7 17 16-3 9-9 14-17 18-8-4-14-9-17-18 1-9 8-16 17-16Z" fill="#f6f1e7" opacity="0.18" />
+  <path d="M32 44V22" stroke="#f6f1e7" stroke-width="3" stroke-linecap="round" />
+  <path d="M32 32c-5 0-9-3-10-8 5-1 9 2 10 8Z" fill="#f6f1e7" />
+  <path d="M32 36c5 0 9-3 10-8-5-1-9 2-10 8Z" fill="#e0956a" />
+</svg>
