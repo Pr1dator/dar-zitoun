@@ -63,7 +63,7 @@ export function Testimonials() {
           <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
               <StaggerItem key={item.slug} className="h-full">
-                <figure className="flex h-full flex-col justify-between gap-6 rounded-card border border-line bg-surface p-6">
+                <figure className="flex h-full flex-col justify-between gap-6 rounded-card border border-line bg-surface p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1.5 hover:border-accent/50">
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <Stars rating={item.rating} />

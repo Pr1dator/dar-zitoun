@@ -72,6 +72,12 @@ const fr = {
     stat2: 'générations',
     stat3: 'hectares',
     scroll: 'Faire défiler',
+    cards: [
+      { value: '0,35 %', label: 'Acidité libre' },
+      { value: '48 h', label: 'Livraison en Tunisie' },
+      { value: '2026', label: 'Récolte en cours' },
+    ],
+    circle: 'Récolte 2026 • Sidi Bou Saïd • ',
   },
   marquee: [
     'Récolte 2026',
@@ -288,6 +294,12 @@ const ar: typeof fr = {
     stat2: 'أجيال',
     stat3: 'هكتارات',
     scroll: 'واصل التمرير',
+    cards: [
+      { value: '0.35 %', label: 'حموضة حرة' },
+      { value: '48 س', label: 'توصيل في تونس' },
+      { value: '2026', label: 'موسم جار' },
+    ],
+    circle: 'موسم 2026 • سيدي بوسعيد • ',
   },
   marquee: ['موسم 2026', 'عصر على البارد', 'معتمد عضوي', 'قوارير مرقّمة', 'سيدي بوسعيد', 'توصيل 48 ساعة'],
   pillars: {

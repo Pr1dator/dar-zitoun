@@ -1,3 +1,4 @@
+import { SplitReveal } from '@/components/motion/SplitReveal'
 import { cn } from '@/lib/utils'
 
 type SectionHeadingProps = {
@@ -16,9 +17,12 @@ export function SectionHeading({ eyebrow, title, intro, className, align = 'star
         <span aria-hidden="true" className="h-px w-7 bg-accent" />
         {eyebrow}
       </p>
-      <h2 id={id} className="text-3xl leading-[1.08] text-ink sm:text-4xl md:text-[2.9rem]">
-        {title}
-      </h2>
+      <SplitReveal
+        as="h2"
+        id={id}
+        text={title}
+        className="text-3xl leading-[1.08] text-ink sm:text-4xl md:text-[2.9rem]"
+      />
       {intro ? <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">{intro}</p> : null}
     </div>
   )

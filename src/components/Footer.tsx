@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Logo } from '@/components/Logo'
+import { ScrollVelocity } from '@/components/motion/ScrollVelocity'
 import { business } from '@/content/site'
 import { useLang } from '@/lib/i18n'
 
@@ -15,8 +16,23 @@ export function Footer() {
     { to: '/contact', label: dict.nav.contact },
   ]
 
+  const wordmark = lang === 'ar' ? 'دار الزيتون' : 'Dar Zitoun'
+
   return (
     <footer className="mt-24 border-t border-line bg-surface">
+      <div aria-hidden="true" className="overflow-hidden border-b border-line py-4">
+        <ScrollVelocity baseVelocity={1.6} className="text-ink/10">
+          {[0, 1, 2, 3].map((index) => (
+            <span
+              key={index}
+              className="mx-6 whitespace-nowrap font-display text-6xl leading-none md:text-8xl"
+            >
+              {wordmark} <span className="text-accent/30">·</span>
+            </span>
+          ))}
+        </ScrollVelocity>
+      </div>
+
       <div className="shell grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo />
@@ -30,7 +46,10 @@ export function Footer() {
           <ul className="flex flex-col gap-3">
             {links.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className="text-ink/80 transition-colors hover:text-ink">
+                <Link
+                  to={link.to}
+                  className="inline-block text-ink/80 transition-[color,transform] duration-200 hover:translate-x-1 hover:text-ink rtl:hover:-translate-x-1"
+                >
                   {link.label}
                 </Link>
               </li>

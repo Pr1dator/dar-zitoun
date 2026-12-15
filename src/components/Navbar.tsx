@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
+import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion'
 import { Menu, MessageCircle, X } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { LangSwitcher } from '@/components/LangSwitcher'
@@ -19,8 +20,21 @@ const links: Array<{ to: string; key: NavKey }> = [
   { to: '/contact', key: 'contact' },
 ]
 
+const EASE = [0.16, 1, 0.3, 1] as const
+
+const barVariants: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
+}
+
+const dropIn: Variants = {
+  hidden: { opacity: 0, y: -18 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+}
+
 export function Navbar() {
-  const { dict, lang } = useLang()
+  const { dict, lang, dir } = useLang()
+  const reduce = useReducedMotion()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
@@ -36,40 +50,71 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    cn(
-      'text-sm transition-colors',
-      isActive ? 'text-ink font-medium' : 'text-muted hover:text-ink',
-    )
-
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 border-b bg-canvas/85 backdrop-blur-md transition-shadow',
+        'sticky top-0 z-40 border-b bg-canvas/85 backdrop-blur-md transition-[border-color,box-shadow] duration-300',
         scrolled ? 'border-line shadow-[0_1px_0_0_var(--line)]' : 'border-transparent',
       )}
     >
-      <div className="shell flex h-16 items-center justify-between gap-4 md:h-20">
-        <Logo />
+      <motion.div
+        variants={barVariants}
+        initial={reduce ? false : 'hidden'}
+        animate="visible"
+        className="shell flex h-16 items-center justify-between gap-4 md:h-20"
+      >
+        <motion.div variants={dropIn}>
+          <Logo />
+        </motion.div>
 
         <nav aria-label={dict.nav.home} className="hidden items-center gap-7 md:flex">
           {links.map((link) => (
-            <NavLink key={link.to} to={link.to} end={link.to === '/'} className={linkClass}>
-              {dict.nav[link.key]}
-            </NavLink>
+            <motion.div key={link.to} variants={dropIn}>
+              <NavLink
+                to={link.to}
+                end={link.to === '/'}
+                className={({ isActive }) =>
+                  cn(
+                    'group relative inline-block py-1 text-sm transition-colors',
+                    isActive ? 'font-medium text-ink' : 'text-muted hover:text-ink',
+                  )
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    {dict.nav[link.key]}
+                    {isActive ? (
+                      <motion.span
+                        layoutId="nav-active"
+                        className="absolute inset-x-0 -bottom-0.5 h-px bg-accent"
+                        transition={{ duration: 0.4, ease: EASE }}
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-ink/40 transition-transform duration-300 group-hover:scale-x-100 rtl:origin-right"
+                      />
+                    )}
+                  </>
+                )}
+              </NavLink>
+            </motion.div>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <motion.div variants={dropIn} className="flex items-center gap-2">
           <LangSwitcher className="hidden sm:inline-flex" />
           <ThemeToggle />
           <a
             href={whatsappLink(lang)}
             target="_blank"
             rel="noreferrer noopener"
-            className="ms-1 hidden h-10 items-center gap-2 rounded-full bg-brand px-4 text-sm font-medium text-canvas transition-opacity hover:opacity-90 lg:inline-flex"
+            className="group ms-1 hidden h-10 items-center gap-2 rounded-full bg-brand px-4 text-sm font-medium text-canvas transition-opacity hover:opacity-90 lg:inline-flex"
           >
-            <MessageCircle aria-hidden="true" className="size-4" />
+            <MessageCircle
+              aria-hidden="true"
+              className="size-4 transition-transform duration-300 group-hover:-rotate-12"
+            />
             {dict.actions.whatsapp}
           </a>
 
@@ -78,65 +123,93 @@ export function Navbar() {
               <button
                 type="button"
                 aria-label={dict.nav.menu}
-                className="inline-flex size-10 items-center justify-center rounded-full border border-line md:hidden"
+                aria-expanded={open}
+                className="inline-flex size-10 items-center justify-center rounded-full border border-line transition-colors hover:bg-surface md:hidden"
               >
                 <Menu aria-hidden="true" className="size-5" />
               </button>
             </Dialog.Trigger>
-            <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm data-[state=open]:animate-in" />
-              <Dialog.Content className="fixed inset-y-0 end-0 z-50 flex w-[min(20rem,85vw)] flex-col gap-6 border-s border-line bg-canvas p-6 shadow-2xl">
-                <div className="flex items-center justify-between">
-                  <Dialog.Title className="font-display text-lg">{dict.nav.menu}</Dialog.Title>
-                  <Dialog.Close asChild>
-                    <button
-                      type="button"
-                      aria-label={dict.nav.close}
-                      className="inline-flex size-9 items-center justify-center rounded-full border border-line"
+            <AnimatePresence>
+              {open ? (
+                <Dialog.Portal forceMount>
+                  <Dialog.Overlay asChild forceMount>
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm"
+                    />
+                  </Dialog.Overlay>
+                  <Dialog.Content asChild forceMount>
+                    <motion.div
+                      initial={reduce ? false : { x: dir === 'rtl' ? '-100%' : '100%' }}
+                      animate={{ x: 0 }}
+                      exit={reduce ? undefined : { x: dir === 'rtl' ? '-100%' : '100%' }}
+                      transition={{ duration: 0.4, ease: EASE }}
+                      className="fixed inset-y-0 end-0 z-50 flex w-[min(20rem,85vw)] flex-col gap-6 border-s border-line bg-canvas p-6 shadow-2xl"
                     >
-                      <X aria-hidden="true" className="size-4" />
-                    </button>
-                  </Dialog.Close>
-                </div>
+                      <div className="flex items-center justify-between">
+                        <Dialog.Title className="font-display text-lg">{dict.nav.menu}</Dialog.Title>
+                        <Dialog.Description className="sr-only">{dict.footer.explore}</Dialog.Description>
+                        <Dialog.Close asChild>
+                          <button
+                            type="button"
+                            aria-label={dict.nav.close}
+                            className="inline-flex size-9 items-center justify-center rounded-full border border-line transition-colors hover:bg-surface"
+                          >
+                            <X aria-hidden="true" className="size-4" />
+                          </button>
+                        </Dialog.Close>
+                      </div>
 
-                <nav aria-label={dict.nav.menu} className="flex flex-col gap-1">
-                  {links.map((link) => (
-                    <NavLink
-                      key={link.to}
-                      to={link.to}
-                      end={link.to === '/'}
-                      className={({ isActive }) =>
-                        cn(
-                          'rounded-xl px-3 py-3 text-base transition-colors',
-                          isActive ? 'bg-surface font-medium text-ink' : 'text-muted hover:bg-surface',
-                        )
-                      }
-                    >
-                      {dict.nav[link.key]}
-                    </NavLink>
-                  ))}
-                </nav>
+                      <nav aria-label={dict.nav.menu} className="flex flex-col gap-1">
+                        {links.map((link, index) => (
+                          <motion.div
+                            key={link.to}
+                            initial={reduce ? false : { opacity: 0, x: 18 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.08 + index * 0.05, duration: 0.4, ease: EASE }}
+                          >
+                            <NavLink
+                              to={link.to}
+                              end={link.to === '/'}
+                              className={({ isActive }) =>
+                                cn(
+                                  'block rounded-xl px-3 py-3 text-base transition-colors',
+                                  isActive ? 'bg-surface font-medium text-ink' : 'text-muted hover:bg-surface',
+                                )
+                              }
+                            >
+                              {dict.nav[link.key]}
+                            </NavLink>
+                          </motion.div>
+                        ))}
+                      </nav>
 
-                <div className="mt-auto flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <LangSwitcher />
-                    <ThemeToggle />
-                  </div>
-                  <a
-                    href={whatsappLink(lang)}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand text-sm font-medium text-canvas"
-                  >
-                    <MessageCircle aria-hidden="true" className="size-4" />
-                    {dict.actions.whatsapp}
-                  </a>
-                </div>
-              </Dialog.Content>
-            </Dialog.Portal>
+                      <div className="mt-auto flex flex-col gap-3">
+                        <div className="flex items-center justify-between gap-3">
+                          <LangSwitcher />
+                          <ThemeToggle />
+                        </div>
+                        <a
+                          href={whatsappLink(lang)}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand text-sm font-medium text-canvas"
+                        >
+                          <MessageCircle aria-hidden="true" className="size-4" />
+                          {dict.actions.whatsapp}
+                        </a>
+                      </div>
+                    </motion.div>
+                  </Dialog.Content>
+                </Dialog.Portal>
+              ) : null}
+            </AnimatePresence>
           </Dialog.Root>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </header>
   )
 }

@@ -33,7 +33,7 @@ Screenshots: put your captures in `docs/` and link them here.
 | --- | --- |
 | Frontend | React 19, Vite 6, TypeScript (strict), Tailwind CSS 4, React Router 7, Framer Motion |
 | UI base | shadcn/ui pattern (Button, Input, Label, Select, Textarea) with Radix primitives |
-| Motion | Adapted free components: Aceternity *Spotlight*, React Bits *Blur Text*, Magic UI style *Marquee* (all rewritten as small local components) |
+| Motion | Framer Motion + free React Bits / Aceternity / Magic UI ideas, rewritten as small local components in `src/components/motion/` |
 | Backend | Node.js, Express, TypeScript, one Vercel serverless function at `/api/*` |
 | Database | MongoDB Atlas + Mongoose (connection cached between invocations) |
 | Validation | Zod schemas shared by the form and the API (`shared/contact.ts`) |
@@ -81,6 +81,33 @@ Without `MONGODB_URI`, `/api/testimonials` and `/api/faq` return the curated see
 | `GET` | `/api/faq` | Published FAQ entries, same caching |
 | `GET` | `/api/health` | Status of database and mail channel |
 
+## Motion layer (`src/components/motion/`)
+
+| Component | Origin | Where it is used |
+| --- | --- | --- |
+| `SplitReveal` | React Bits *Split Text* | Hero headline (masked word rise), all section titles |
+| `CountUp` | React Bits *Count Up* | Hero stats 1 400 / 4 / 11 |
+| `ScrollVelocity` | React Bits *Scroll Velocity* | Hero marquee band, footer wordmark; speed follows the page scroll |
+| `SpotlightCard` | React Bits *Spotlight Card* | Product cards, values cards, light follow on hover |
+| `CircularText` | React Bits *Circular Text* | "Récolte 2026" rotating seal on the hero photo |
+| `TiltCard` | React Bits *Tilted Card* | Gallery tiles (mouse only, 5°) |
+| `ClipReveal` | local | Photos open from their bottom edge with a slow zoom |
+| `ScrollProgress` | Magic UI | 2 px reading line at the top |
+| `Spotlight` | Aceternity *Spotlight* | Static warm glow behind the hero |
+| `Reveal` / `Stagger` | Framer Motion | Section entrances and lists |
+
+Plus: header items drop in one by one, navigation active line slides between links (`layoutId`), the mobile menu slides with a backdrop fade, pages cross-fade on route change, the gallery filter pill slides and tiles animate with the layout, the service and history pages draw an accent line as you scroll, and the closing band has two slowly turning rings.
+
+Every component reads `prefers-reduced-motion`: with it on, nothing moves, nothing is hidden, and the marquee and rings stand still.
+
+## Images
+
+`npm run images` resizes `public/images/*.jpg` to 1600 px and writes a `.webp` next to each file. `Photo` tries the WebP first, then the JPEG, then a labelled placeholder, so a missing file never breaks the layout.
+
+## Visual check (optional)
+
+`npm run shots` opens a headless Chromium with animations on, captures the main pages at desktop, mobile, Arabic RTL and dark mode into `shots/` (ignored by git), and prints any console error. It uses `BROWSER_PATH` or the default Brave path on Windows.
+
 ## Data models
 
 - `ContactMessage`: name, email, phone, subject, message, locale, status, `emailDelivered`, hashed IP, timestamps.
@@ -94,10 +121,6 @@ Without `MONGODB_URI`, `/api/testimonials` and `/api/faq` return the curated see
 3. Add the environment variables above in **Project → Settings → Environment Variables**. Set `CORS_ORIGINS` to your production domain.
 4. In MongoDB Atlas, allow network access from `0.0.0.0/0` (Vercel IPs change), then run `npm run seed` once from your machine.
 5. Deploy, then check `/api/health` and send one test message through the contact page.
-
-## Images
-
-The site expects these files in `public/images/`: `hero-still-life.jpg`, `bottle.jpg`, `harissa.jpg`, `pantry-flatlay.jpg`, `press-hands.jpg`, `pouring-oil.jpg`, `grove-harvest.jpg`, `atelier.jpg`. Image prompts were given in the chat. If one is missing, the layout keeps its space and shows a labelled placeholder instead of a broken image.
 
 ## Notes
 
