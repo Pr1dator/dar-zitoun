@@ -1,10 +1,10 @@
 import express, { type NextFunction, type Request, type Response } from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
-import { allowedOrigins } from './lib/env'
-import { contactRouter } from './routes/contact'
-import { contentRouter } from './routes/content'
-import { healthRouter } from './routes/health'
+import { allowedOrigins } from './lib/env.js'
+import { contactRouter } from './routes/contact.js'
+import { contentRouter } from './routes/content.js'
+import { healthRouter } from './routes/health.js'
 
 export function createApp() {
   const app = express()

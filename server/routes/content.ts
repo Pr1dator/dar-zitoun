@@ -1,7 +1,7 @@
 import { Router } from 'express'
-import { faqSeed, testimonialsSeed } from '../../shared/content'
-import { connectDB, isDbConfigured } from '../lib/db'
-import { Faq, Testimonial } from '../models/Content'
+import { faqSeed, testimonialsSeed } from '../../shared/content.js'
+import { connectDB, isDbConfigured } from '../lib/db.js'
+import { Faq, Testimonial } from '../models/Content.js'
 
 export const contentRouter = Router()
 

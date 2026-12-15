@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto'
 import { Router } from 'express'
 import rateLimit from 'express-rate-limit'
-import { contactSchema } from '../../shared/contact'
-import { connectDB, isDbConfigured } from '../lib/db'
-import { sendContactNotification } from '../lib/mailer'
-import { ContactMessage } from '../models/ContactMessage'
+import { contactSchema } from '../../shared/contact.js'
+import { connectDB, isDbConfigured } from '../lib/db.js'
+import { sendContactNotification } from '../lib/mailer.js'
+import { ContactMessage } from '../models/ContactMessage.js'
 
 export const contactRouter = Router()
 

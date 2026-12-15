@@ -1,5 +1,5 @@
-import { createApp } from '../api/app'
-import { env } from '../api/lib/env'
+import { createApp } from './app.js'
+import { env } from './lib/env.js'
 
 const app = createApp()
 // Some shells export an empty PORT: fall back to 3001 in that case.

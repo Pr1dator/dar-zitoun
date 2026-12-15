@@ -81,6 +81,9 @@ export function Footer() {
           </p>
           <p>{dict.footer.legal}</p>
         </div>
+        <p className="shell border-t border-line pb-24 pt-5 text-center text-sm sm:pb-5 font-medium text-ink">
+          © {year} · {dict.footer.credit}
+        </p>
       </div>
     </footer>
   )

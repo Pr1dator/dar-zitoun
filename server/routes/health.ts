@@ -1,6 +1,6 @@
 import { Router } from 'express'
-import { isDbConfigured } from '../lib/db'
-import { mailChannel } from '../lib/env'
+import { isDbConfigured } from '../lib/db.js'
+import { mailChannel } from '../lib/env.js'
 
 export const healthRouter = Router()
 

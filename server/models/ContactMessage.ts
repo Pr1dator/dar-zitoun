@@ -1,5 +1,5 @@
 import mongoose, { type InferSchemaType } from 'mongoose'
-import { LOCALES } from '../../shared/contact'
+import { LOCALES } from '../../shared/contact.js'
 
 const contactMessageSchema = new mongoose.Schema(
   {

@@ -9,24 +9,24 @@ export type Locale = (typeof LOCALES)[number]
  */
 export const contactSchema = z.object({
   name: z
-    .string({ required_error: 'required' })
+    .string({ error: 'required' })
     .trim()
     .min(2, { message: 'short' })
     .max(80, { message: 'long' }),
   email: z
-    .string({ required_error: 'required' })
+    .string({ error: 'required' })
     .trim()
     .min(1, { message: 'required' })
     .email({ message: 'email' })
     .max(160, { message: 'long' }),
   phone: z.string().trim().max(25, { message: 'long' }).optional(),
   subject: z
-    .string({ required_error: 'required' })
+    .string({ error: 'required' })
     .trim()
     .min(3, { message: 'short' })
     .max(120, { message: 'long' }),
   message: z
-    .string({ required_error: 'required' })
+    .string({ error: 'required' })
     .trim()
     .min(10, { message: 'short' })
     .max(2000, { message: 'long' }),

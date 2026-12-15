@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer'
-import type { ContactPayload } from '../../shared/contact'
-import { env, mailChannel } from './env'
+import type { ContactPayload } from '../../shared/contact.js'
+import { env, mailChannel } from './env.js'
 
 function escapeHtml(value: string): string {
   return value

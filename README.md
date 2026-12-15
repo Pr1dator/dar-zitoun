@@ -1,7 +1,7 @@
 # Dar Zitoun — business showcase site
 
 A bilingual (French / Arabic) showcase site for a small Tunisian olive-oil house.
-This is **portfolio project 1 of 5** by [Med Aziz Masri](https://github.com/). Everything below is **fictional**: the brand, the address, the phone number, the people and the reviews were invented for the demo.
+This is **portfolio project 1 of 5** by [Mohamed Aziz Masri](https://github.com/). Everything below is **fictional**: the brand, the address, the phone number, the people and the reviews were invented for the demo.
 
 - **Live demo:** _add your Vercel URL here_
 - **Repository:** _add your GitHub URL here_
@@ -123,7 +123,7 @@ The site follows the system "reduce motion" setting, but the visitor keeps the l
 ## Deploy on Vercel
 
 1. Push this folder to its own GitHub repository.
-2. Import the repository in Vercel. The included `vercel.json` sets the Vite build and keeps every `/api/*` request on one serverless function (`api/[...path].ts`).
+2. Import the repository in Vercel. The included `vercel.json` sets the Vite build and keeps every `/api/*` request on one serverless function (`api/index.ts`).
 3. Add the environment variables above in **Project → Settings → Environment Variables**. Set `CORS_ORIGINS` to your production domain.
 4. In MongoDB Atlas, allow network access from `0.0.0.0/0` (Vercel IPs change), then run `npm run seed` once from your machine.
 5. Deploy, then check `/api/health` and send one test message through the contact page.
@@ -133,3 +133,7 @@ The site follows the system "reduce motion" setting, but the visitor keeps the l
 - All content is fictional. The domain `example` is used for the e-mail address, and the phone number is a placeholder.
 - The rate limiter is in memory: each serverless instance counts on its own. For stricter limits, use Upstash Redis later.
 - License: MIT for the code. Text and fictional brand are demo content only.
+
+## Copyright
+
+© 2026 Mohamed Aziz Masri. All rights reserved.

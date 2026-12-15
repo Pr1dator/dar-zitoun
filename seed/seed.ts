@@ -1,9 +1,9 @@
 import 'dotenv/config'
 import mongoose from 'mongoose'
-import { faqSeed, testimonialsSeed } from '../shared/content'
-import { connectDB } from '../api/lib/db'
-import { Faq, Testimonial } from '../api/models/Content'
-import { env } from '../api/lib/env'
+import { faqSeed, testimonialsSeed } from '../shared/content.js'
+import { connectDB } from '../server/lib/db.js'
+import { Faq, Testimonial } from '../server/models/Content.js'
+import { env } from '../server/lib/env.js'
 
 /**
  * Writes the fictional content to MongoDB. Safe to run twice: it replaces

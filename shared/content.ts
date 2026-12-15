@@ -1,4 +1,4 @@
-import type { Locale } from './contact'
+import type { Locale } from './contact.js'
 
 /**
  * Curated editorial content. The seed script writes it to MongoDB and the
