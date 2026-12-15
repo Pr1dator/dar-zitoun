@@ -17,7 +17,8 @@
     "lint": "eslint .",
     "seed": "tsx seed/seed.ts",
     "images": "node scripts/optimize-images.mjs",
-    "shots": "node scripts/screenshots.mjs"
+    "shots": "node scripts/screenshots.mjs",
+    "motion": "node scripts/motion-check.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.3.4",

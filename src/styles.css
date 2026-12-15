@@ -111,18 +111,17 @@
     color: var(--canvas);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+  /* "off" comes from the header toggle or the system setting (see index.html). */
+  html[data-motion='off'] {
+    scroll-behavior: auto;
+  }
 
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+  html[data-motion='off'] *,
+  html[data-motion='off'] *::before,
+  html[data-motion='off'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -183,22 +182,12 @@
     transform: scaleX(1);
   }
 
-  .marquee-track {
-    animation: marquee 38s linear infinite;
+  .dz-spin {
+    animation: dz-spin var(--turn, 22s) linear infinite;
   }
 
-  [dir='rtl'] .marquee-track {
-    animation-direction: reverse;
-  }
-
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-track {
-      animation: none;
-    }
+  html[data-motion='off'] .dz-spin {
+    animation: none;
   }
 
   .no-scrollbar {
@@ -210,11 +199,8 @@
   }
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
+@keyframes dz-spin {
   to {
-    transform: translateX(-50%);
+    transform: rotate(360deg);
   }
 }

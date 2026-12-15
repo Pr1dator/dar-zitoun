@@ -100,6 +100,12 @@ Plus: header items drop in one by one, navigation active line slides between lin
 
 Every component reads `prefers-reduced-motion`: with it on, nothing moves, nothing is hidden, and the marquee and rings stand still.
 
+## Motion switch
+
+The site follows the system "reduce motion" setting, but the visitor keeps the last word: the sparkle button in the header turns the animations on or off. The choice is stored in `localStorage` (`dz-motion`) and written to `<html data-motion="on|off">` by a small inline script in `index.html`, before paint, so the CSS loops and Framer Motion agree. CSS reads the attribute, not the media query; React components use `useReducedMotion` from `src/lib/motion.tsx`.
+
+`npm run motion` (dev server running) checks it in a headless browser with the system setting on "reduce": it confirms the page starts still, then that the marquee moves after the button is pressed.
+
 ## Images
 
 `npm run images` resizes `public/images/*.jpg` to 1600 px and writes a `.webp` next to each file. `Photo` tries the WebP first, then the JPEG, then a labelled placeholder, so a missing file never breaks the layout.

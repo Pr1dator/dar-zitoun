@@ -1,10 +1,11 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useLocation, useOutlet } from 'react-router-dom'
 import { Footer } from '@/components/Footer'
 import { Navbar } from '@/components/Navbar'
 import { WhatsAppFloat } from '@/components/WhatsAppButton'
 import { ScrollProgress } from '@/components/motion/ScrollProgress'
 import { useLang } from '@/lib/i18n'
+import { useReducedMotion } from '@/lib/motion'
 
 export function Layout() {
   const { dict } = useLang()

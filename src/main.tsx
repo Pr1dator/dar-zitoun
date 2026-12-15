@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from '@/App'
 import { LanguageProvider } from '@/lib/i18n'
+import { MotionProvider } from '@/lib/motion'
 import { ThemeProvider } from '@/lib/theme'
 import '@/styles.css'
 
@@ -15,11 +16,13 @@ if (!container) {
 createRoot(container).render(
   <StrictMode>
     <ThemeProvider>
-      <LanguageProvider>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
-      </LanguageProvider>
+      <MotionProvider>
+        <LanguageProvider>
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </LanguageProvider>
+      </MotionProvider>
     </ThemeProvider>
   </StrictMode>,
 )

@@ -1,9 +1,10 @@
 import { ArrowLeft } from 'lucide-react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { SplitReveal } from '@/components/motion/SplitReveal'
 import { Button } from '@/components/ui/button'
 import { useLang } from '@/lib/i18n'
+import { useReducedMotion } from '@/lib/motion'
 import { usePageMeta } from '@/lib/seo'
 
 export function NotFound() {

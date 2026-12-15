@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { ArrowRight, Droplet, MessageCircle, Sprout, Truck } from 'lucide-react'
-import { motion, useReducedMotion, useScroll, useTransform, type Variants } from 'framer-motion'
+import { motion, useScroll, useTransform, type Variants } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { FaqAccordion } from '@/components/FaqAccordion'
 import { Photo } from '@/components/Photo'
@@ -19,6 +19,7 @@ import { TiltCard } from '@/components/motion/TiltCard'
 import { Button } from '@/components/ui/button'
 import { galleryItems, services } from '@/content/site'
 import { useLang } from '@/lib/i18n'
+import { useReducedMotion } from '@/lib/motion'
 import { usePageMeta } from '@/lib/seo'
 
 const EASE = [0.16, 1, 0.3, 1] as const

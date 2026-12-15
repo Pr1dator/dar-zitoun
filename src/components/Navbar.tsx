@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion'
+import { AnimatePresence, motion, type Variants } from 'framer-motion'
 import { Menu, MessageCircle, X } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { LangSwitcher } from '@/components/LangSwitcher'
 import { Logo } from '@/components/Logo'
+import { MotionToggle } from '@/components/MotionToggle'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { whatsappLink } from '@/content/site'
 import { useLang, type Dictionary } from '@/lib/i18n'
+import { useReducedMotion } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 type NavKey = keyof Dictionary['nav']
@@ -105,6 +107,7 @@ export function Navbar() {
         <motion.div variants={dropIn} className="flex items-center gap-2">
           <LangSwitcher className="hidden sm:inline-flex" />
           <ThemeToggle />
+          <MotionToggle />
           <a
             href={whatsappLink(lang)}
             target="_blank"
@@ -191,6 +194,7 @@ export function Navbar() {
                         <div className="flex items-center justify-between gap-3">
                           <LangSwitcher />
                           <ThemeToggle />
+                          <MotionToggle />
                         </div>
                         <a
                           href={whatsappLink(lang)}

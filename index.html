@@ -52,6 +52,19 @@
     </script>
   </head>
   <body>
+    <script>
+      // Set the motion mode before paint: stored choice, else the system setting.
+      ;(function () {
+        try {
+          var saved = window.localStorage.getItem('dz-motion')
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          var on = saved === 'on' || saved === 'off' ? saved === 'on' : !reduce
+          document.documentElement.dataset.motion = on ? 'on' : 'off'
+        } catch (error) {
+          document.documentElement.dataset.motion = 'on'
+        }
+      })()
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

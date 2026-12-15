@@ -3,13 +3,13 @@ import {
   motion,
   useAnimationFrame,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   useVelocity,
   wrap,
 } from 'framer-motion'
+import { useReducedMotion } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 type ScrollVelocityProps = {

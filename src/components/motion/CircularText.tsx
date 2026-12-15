@@ -25,7 +25,7 @@ export function CircularText({ text, className, duration = 22 }: CircularTextPro
       <svg
         viewBox="0 0 120 120"
         aria-hidden="true"
-        className="size-full animate-[spin_var(--turn)_linear_infinite] motion-reduce:animate-none group-hover/circle:[animation-play-state:paused]"
+        className="dz-spin size-full group-hover/circle:[animation-play-state:paused]"
         style={{ '--turn': `${duration}s` } as CSSProperties}
       >
         <defs>

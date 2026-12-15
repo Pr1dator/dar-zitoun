@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Photo } from '@/components/Photo'
 import { SectionHeading } from '@/components/SectionHeading'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
@@ -9,6 +9,7 @@ import { SplitReveal } from '@/components/motion/SplitReveal'
 import { SpotlightCard } from '@/components/motion/SpotlightCard'
 import { business } from '@/content/site'
 import { useLang } from '@/lib/i18n'
+import { useReducedMotion } from '@/lib/motion'
 import { usePageMeta } from '@/lib/seo'
 
 export function About() {

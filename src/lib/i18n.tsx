@@ -50,6 +50,8 @@ const fr = {
   },
   ui: {
     loading: 'Chargement…',
+    motionOn: 'Activer les animations',
+    motionOff: 'Couper les animations',
     errorTitle: 'Impossible de charger ce contenu',
     errorBody: 'Vérifiez votre connexion, puis réessayez.',
     empty: 'Rien à afficher pour le moment.',
@@ -272,6 +274,8 @@ const ar: typeof fr = {
   },
   ui: {
     loading: 'جار التحميل…',
+    motionOn: 'تشغيل الحركة',
+    motionOff: 'إيقاف الحركة',
     errorTitle: 'تعذّر تحميل هذا المحتوى',
     errorBody: 'تحقق من اتصالك ثم أعد المحاولة.',
     empty: 'لا يوجد ما يُعرض حاليا.',

@@ -1,5 +1,6 @@
 import { useRef, type PointerEvent, type ReactNode } from 'react'
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { motion, useMotionValue, useSpring } from 'framer-motion'
+import { useReducedMotion } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 type TiltCardProps = {
