@@ -6,7 +6,7 @@ export const business = {
   founded: 1928,
   city: 'Sidi Bou Saïd',
   /* Fictional contact details: example TLD e-mail, placeholder phone. */
-  email: 'contact@darzitoun.example',
+  email: 'no-reply@darzitoun.example',
   phone: '+21600000000',
   phoneDisplay: '+216 00 000 000',
   whatsappNumber: '21600000000',

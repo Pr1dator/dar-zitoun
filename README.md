@@ -1,9 +1,9 @@
 # Dar Zitoun — business showcase site
 
 A bilingual (French / Arabic) showcase site for a small Tunisian olive-oil house.
-This is **portfolio project 1 of 5** by [Mohamed Aziz Masri](https://github.com/). Everything below is **fictional**: the brand, the address, the phone number, the people and the reviews were invented for the demo.
+This is a portfolio project by [Mohamed Aziz Masri](https://github.com/Pr1dator). Everything below is **fictional**: the brand, the address, the phone number, the people and the reviews were invented for the demo.
 
-- **Live demo:** _add your Vercel URL here_
+- **Live demo:** https://dar-zitoun-tn.vercel.app
 - **Repository:** _add your GitHub URL here_
 
 Screenshots: put your captures in `docs/` and link them here.

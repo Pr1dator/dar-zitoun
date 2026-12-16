@@ -7,7 +7,7 @@ type Meta = {
   path?: string
 }
 
-const SITE_URL = 'https://dar-zitoun.vercel.app'
+const SITE_URL = 'https://dar-zitoun-tn.vercel.app'
 
 function setMeta(selector: string, attribute: 'content' | 'href', value: string) {
   let element = document.head.querySelector<HTMLMetaElement | HTMLLinkElement>(selector)

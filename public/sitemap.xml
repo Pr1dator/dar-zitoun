@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.w3.org/1999/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://dar-zitoun.vercel.app/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://dar-zitoun.vercel.app/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://dar-zitoun.vercel.app/" />
+    <loc>https://dar-zitoun-tn.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://dar-zitoun-tn.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dar-zitoun-tn.vercel.app/" />
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://dar-zitoun.vercel.app/services</loc>
+    <loc>https://dar-zitoun-tn.vercel.app/services</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://dar-zitoun.vercel.app/about</loc>
+    <loc>https://dar-zitoun-tn.vercel.app/about</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://dar-zitoun.vercel.app/gallery</loc>
+    <loc>https://dar-zitoun-tn.vercel.app/gallery</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://dar-zitoun.vercel.app/contact</loc>
+    <loc>https://dar-zitoun-tn.vercel.app/contact</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>

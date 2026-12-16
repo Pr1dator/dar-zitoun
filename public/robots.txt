@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://dar-zitoun.vercel.app/sitemap.xml
+Sitemap: https://dar-zitoun-tn.vercel.app/sitemap.xml
