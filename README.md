@@ -3,17 +3,6 @@
 A bilingual (French / Arabic) showcase site for a small Tunisian olive-oil house.
 This is a portfolio project by [Mohamed Aziz Masri](https://github.com/Pr1dator). Everything below is **fictional**: the brand, the address, the phone number, the people and the reviews were invented for the demo.
 
-- **Live demo:** https://dar-zitoun-tn.vercel.app
-- **Repository:** _add your GitHub URL here_
-
-Screenshots: put your captures in `docs/` and link them here.
-
-- `docs/screenshot-home.png` — home, light mode
-- `docs/screenshot-services.png` — products
-- `docs/screenshot-gallery.png` — gallery with the lightbox open
-- `docs/screenshot-contact.png` — contact form with a validation error
-- `docs/screenshot-arabic.png` — home in Arabic (RTL)
-
 ## What it does
 
 - **Five pages**: home, products, about the house, gallery, contact (plus a 404 page).
